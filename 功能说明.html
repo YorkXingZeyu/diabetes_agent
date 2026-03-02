@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>糖小智 · 操作指南</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      line-height: 1.75;
+    }
+
+    /* ── 顶部横幅 ── */
+    .hero {
+      background: linear-gradient(135deg, #1565C0 0%, #1E88E5 60%, #42A5F5 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px 44px;
+    }
+    .hero .icon { font-size: 64px; }
+    .hero h1   { font-size: 2.2rem; margin: 14px 0 8px; }
+    .hero .sub { font-size: 1.05rem; opacity: .88; }
+    .hero .tags { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero .tag {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: .85rem;
+    }
+
+    /* ── 目录导航 ── */
+    .toc {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 24px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .toc a {
+      text-decoration: none;
+      color: #1E88E5;
+      font-size: .85rem;
+      padding: 4px 12px;
+      border-radius: 16px;
+      border: 1px solid #BBDEFB;
+      transition: all .2s;
+    }
+    .toc a:hover { background: #1E88E5; color: #fff; }
+
+    /* ── 主体 ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 36px 20px 72px; }
+
+    /* ── 区块标题 ── */
+    .section-title {
+      font-size: 1.35rem;
+      color: #1565C0;
+      font-weight: 700;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #BBDEFB;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── 卡片 ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      padding: 26px 30px;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      color: #1565C0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p  { font-size: .95rem; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* ── 功能总览网格 ── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .feat-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feat-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .feat-text strong { display: block; font-size: .95rem; margin-bottom: 3px; color: #1565C0; }
+    .feat-text span   { font-size: .82rem; color: #666; }
+
+    /* ── 步骤列表 ── */
+    .steps { list-style: none; padding: 0; }
+    .steps li {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: .93rem;
+      align-items: flex-start;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .step-dot {
+      background: #1E88E5;
+      color: #fff;
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      font-size: .78rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── 提示 / 注意框 ── */
+    .tip {
+      border-left: 4px solid #43A047;
+      background: #F1F8E9;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .9rem;
+    }
+    .tip strong { color: #2E7D32; }
+
+    .note {
+      border-left: 4px solid #FB8C00;
+      background: #FFF8E1;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .9rem;
+    }
+    .note strong { color: #E65100; }
+
+    /* ── 两栏布局 ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── 小标签 ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: .75rem;
+      font-weight: 600;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .badge-blue  { background: #E3F2FD; color: #1565C0; }
+    .badge-green { background: #E8F5E9; color: #2E7D32; }
+    .badge-orange{ background: #FFF3E0; color: #E65100; }
+
+    /* ── 表格 ── */
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .9rem; }
+    th { background: #E3F2FD; color: #1565C0; padding: 8px 14px; text-align: left; }
+    td { padding: 8px 14px; border-bottom: 1px solid #f0f4f8; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── 分隔线 ── */
+    hr { border: none; border-top: 1px solid #e0e0e0; margin: 32px 0; }
+
+    /* ── 底部 ── */
+    footer {
+      text-align: center;
+      color: #90A4AE;
+      font-size: .82rem;
+      padding: 24px;
+    }
+
+    code {
+      background: #E3F2FD;
+      color: #1565C0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: .88em;
+    }
+
+    a { color: #1E88E5; }
+    ul { padding-left: 20px; }
+    ul li { margin: 5px 0; font-size: .93rem; }
+  </style>
+</head>
+<body>
+
+<!-- ══ 顶部横幅 ══ -->
+<div class="hero">
+  <div class="icon">🩺</div>
+  <h1>糖小智 · 操作指南</h1>
+  <p class="sub">基于 DeepSeek AI 的糖尿病全周期智能管理助手</p>
+  <div class="tags">
+    <span class="tag">📊 血糖监测</span>
+    <span class="tag">🍽️ 饮食管理</span>
+    <span class="tag">💊 用药记录</span>
+    <span class="tag">🏃 运动追踪</span>
+    <span class="tag">💬 AI 对话</span>
+    <span class="tag">📄 健康报告</span>
+  </div>
+</div>
+
+<!-- ══ 目录导航 ══ -->
+<nav class="toc">
+  <a href="#intro">糖小智是什么</a>
+  <a href="#overview">功能总览</a>
+  <a href="#record">记录中心</a>
+  <a href="#chat">AI 对话</a>
+  <a href="#analysis">数据分析</a>
+  <a href="#report">生成报告</a>
+  <a href="#reminder">提醒服务</a>
+  <a href="#guide">就医指南</a>
+  <a href="#profile">个人档案</a>
+  <a href="#data">数据管理</a>
+  <a href="#settings">设置</a>
+  <a href="#tips">使用技巧</a>
+</nav>
+
+<div class="container">
+
+  <!-- ══ 糖小智是什么 ══ -->
+  <div id="intro" class="section-title">🩺 糖小智是什么</div>
+
+  <div class="card">
+    <p>糖小智是一款运行在本地电脑上的<strong>糖尿病全周期管理智能体</strong>，由 DeepSeek AI 驱动，专为糖尿病患者及家属设计。</p>
+    <p>它能帮助你系统地记录和分析血糖、饮食、用药、运动等健康数据，通过 AI 对话提供个性化建议，生成可供医生参考的健康报告。</p>
+
+    <div class="two-col" style="margin-top:16px;">
+      <div class="tip">
+        <strong>🔒 数据完全本地存储</strong><br>
+        所有健康数据保存在你自己的电脑上，不会上传到任何云端服务，隐私安全有保障。
+      </div>
+      <div class="note">
+        <strong>⚕️ 医疗免责声明</strong><br>
+        糖小智提供的所有内容仅供参考，不构成医疗诊断或治疗建议。重要决策请咨询主治医生。
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 功能总览 ══ -->
+  <div id="overview" class="section-title">📋 功能总览</div>
+
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-icon">📋</div>
+      <div class="feat-text">
+        <strong>记录中心</strong>
+        <span>记录血糖、饮食、用药、运动，支持自定义时间</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">💬</div>
+      <div class="feat-text">
+        <strong>AI 对话</strong>
+        <span>与 DeepSeek AI 对话，获取个性化健康建议</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📊</div>
+      <div class="feat-text">
+        <strong>数据分析</strong>
+        <span>统计均值、波动、达标率，自动识别健康规律</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📄</div>
+      <div class="feat-text">
+        <strong>生成报告</strong>
+        <span>一键生成 TXT / HTML 健康报告，方便就诊使用</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🔔</div>
+      <div class="feat-text">
+        <strong>提醒服务</strong>
+        <span>设定用药、测血糖等提醒，通过邮件推送通知</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🏥</div>
+      <div class="feat-text">
+        <strong>就医指南</strong>
+        <span>搜索附近医院，查看紧急情况处理方案</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">👤</div>
+      <div class="feat-text">
+        <strong>个人档案</strong>
+        <span>保存基本信息、病史、过敏史、常用药物等</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📂</div>
+      <div class="feat-text">
+        <strong>数据管理</strong>
+        <span>查看、导出、编辑、清空各类历史数据</span>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">⚙️</div>
+      <div class="feat-text">
+        <strong>设置</strong>
+        <span>配置 API Key、邮箱、AI 模型，创建桌面快捷方式</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 记录中心 ══ -->
+  <div id="record" class="section-title">📋 记录中心</div>
+
+  <div class="card">
+    <h3>🩸 血糖记录</h3>
+    <p>记录每次测量的血糖值，并在趋势图中直观查看变化。</p>
+    <ul>
+      <li><strong>血糖值</strong>：填写实际测量值（单位 mmol/L）</li>
+      <li><strong>测量类型</strong>：空腹 / 餐后 / 睡前 / 随机</li>
+      <li><strong>测量时间</strong>：可自定义日期和具体时刻（时/分），方便补录历史数据</li>
+      <li><strong>备注</strong>：可记录当时状态，如"感冒""运动后"等</li>
+    </ul>
+    <div class="tip" style="margin-top:12px;">
+      <strong>📈 血糖趋势图</strong>：拖动滑块可调整显示最近 0～200 条记录，滑块设为 0 时趋势图隐藏，右侧显示最近 10 条记录明细。
+    </div>
+
+    <h3 style="margin-top:20px;">🍽️ 饮食记录</h3>
+    <p>记录每餐的饮食内容，辅助分析饮食对血糖的影响。</p>
+    <ul>
+      <li><strong>食物名称</strong>：描述本次进食的主要食物</li>
+      <li><strong>碳水化合物</strong>：估算含量（克），影响血糖负荷预测</li>
+      <li><strong>餐次类型</strong>：早餐 / 午餐 / 晚餐 / 加餐</li>
+      <li><strong>血糖生成指数（GI）</strong>：低 / 中 / 高，反映食物升血糖速度</li>
+      <li><strong>进餐时间</strong>：可自定义日期和时刻</li>
+    </ul>
+
+    <h3 style="margin-top:20px;">💊 用药记录</h3>
+    <p>记录每次服药情况，方便追踪用药依从性。</p>
+    <ul>
+      <li><strong>药物名称</strong>：如"二甲双胍""胰岛素"等</li>
+      <li><strong>剂量</strong>：如"500mg""8单位"</li>
+      <li><strong>是否已服</strong>：标记实际服药状态</li>
+      <li><strong>服药时间</strong>：可自定义日期和时刻</li>
+    </ul>
+
+    <h3 style="margin-top:20px;">🏃 运动记录</h3>
+    <p>记录运动情况，了解运动对血糖调节的作用。</p>
+    <ul>
+      <li><strong>运动类型</strong>：如"散步""游泳""骑车"等</li>
+      <li><strong>运动时长</strong>：分钟数</li>
+      <li><strong>运动强度</strong>：低强度 / 中等强度 / 高强度</li>
+      <li><strong>运动时间</strong>：可自定义日期和时刻</li>
+    </ul>
+  </div>
+
+  <!-- ══ AI 对话 ══ -->
+  <div id="chat" class="section-title">💬 AI 对话</div>
+
+  <div class="card">
+    <h3>🤖 与糖小智对话</h3>
+    <p>AI 对话是糖小智的核心功能。你可以用自然语言与 AI 交流，它会结合你已记录的健康数据给出个性化回答。</p>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div>
+        <p><strong>💡 可以问什么</strong></p>
+        <ul>
+          <li>直接汇报数据："空腹血糖 6.8"（自动记录）</li>
+          <li>寻求分析："分析我最近7天的血糖趋势"</li>
+          <li>咨询建议："今晚想吃饺子，对血糖影响大吗？"</li>
+          <li>了解知识："什么是血糖生成指数？"</li>
+          <li>生成报告："帮我生成本周健康报告"</li>
+          <li>风险预警："我最近血糖总是偏高，危险吗？"</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>⚠️ 注意事项</strong></p>
+        <ul>
+          <li>AI 建议仅供参考，不替代医嘱</li>
+          <li>出现低血糖症状（手抖、冷汗）请立即处理，不要只问 AI</li>
+          <li>剂量调整等重要决策请咨询医生</li>
+          <li>对话历史在关闭页面后不会保留</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px;">🧠 AI 模型选择</h3>
+    <p>在「设置」页可切换两种模型：</p>
+    <table>
+      <tr><th>模型</th><th>特点</th><th>适用场景</th></tr>
+      <tr>
+        <td><strong>DeepSeek V3</strong><br><code>deepseek-chat</code></td>
+        <td>响应快，价格低</td>
+        <td>日常记录、快速问答（推荐日常使用）</td>
+      </tr>
+      <tr>
+        <td><strong>DeepSeek R1</strong><br><code>deepseek-reasoner</code></td>
+        <td>深度推理，回答前会思考</td>
+        <td>复杂数据分析、趋势预测（响应较慢）</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ══ 数据分析 ══ -->
+  <div id="analysis" class="section-title">📊 数据分析</div>
+
+  <div class="card">
+    <h3>📈 血糖统计分析</h3>
+    <p>自动计算近期血糖的多项统计指标，帮助你全面了解血糖控制状况。</p>
+    <table>
+      <tr><th>指标</th><th>含义</th></tr>
+      <tr><td>平均值</td><td>所选时间段内的平均血糖</td></tr>
+      <tr><td>标准差 / CV</td><td>血糖波动程度，越小越稳定</td></tr>
+      <tr><td>TIR（达标率）</td><td>血糖在 3.9～10.0 mmol/L 范围内的比例，目标 &gt;70%</td></tr>
+      <tr><td>TBR（低血糖率）</td><td>血糖低于 3.9 mmol/L 的比例，目标 &lt;4%</td></tr>
+      <tr><td>TAR（高血糖率）</td><td>血糖高于 10.0 mmol/L 的比例，目标 &lt;25%</td></tr>
+    </table>
+    <div class="tip" style="margin-top:12px;">
+      <strong>📅 时间范围</strong>：可选择分析近 1 天、3 天、7 天、14 天、30 天或 90 天的数据。
+    </div>
+
+    <h3 style="margin-top:20px;">🔍 规律识别</h3>
+    <p>AI 会自动检测以下健康规律：</p>
+    <ul>
+      <li><strong>黎明现象</strong>：清晨空腹血糖异常升高</li>
+      <li><strong>餐后峰值</strong>：哪餐后血糖升幅最大</li>
+      <li><strong>运动效果</strong>：运动后血糖的变化规律</li>
+      <li><strong>漏服用药</strong>：漏服药物与血糖升高的关联</li>
+    </ul>
+  </div>
+
+  <!-- ══ 生成报告 ══ -->
+  <div id="report" class="section-title">📄 生成报告</div>
+
+  <div class="card">
+    <h3>📝 健康报告</h3>
+    <p>一键生成结构化健康报告，汇总近期血糖、饮食、用药、运动数据及 AI 分析建议。</p>
+    <ul>
+      <li>报告包含统计图表、数据明细和 AI 建议</li>
+      <li>同时生成 <strong>TXT 文本版</strong>（便于复制粘贴）和 <strong>HTML 网页版</strong>（格式美观，可直接打印）</li>
+      <li>报告保存在 <code>C:\Users\用户名\.diabetes_agent\reports\</code></li>
+    </ul>
+    <div class="tip">
+      <strong>🏥 就诊时使用</strong>：将 HTML 报告在浏览器中打开并打印，可直接交给医生参考，节省就诊时间。
+    </div>
+
+    <h3 style="margin-top:20px;">📚 历史报告</h3>
+    <p>页面下方列出最近生成的历史报告，支持分别下载 TXT 和 HTML 版本。</p>
+  </div>
+
+  <!-- ══ 提醒服务 ══ -->
+  <div id="reminder" class="section-title">🔔 提醒服务</div>
+
+  <div class="card">
+    <h3>⏰ 设置定时提醒</h3>
+    <p>通过 QQ 邮箱发送定时提醒通知（需要先在「设置」中配置邮箱）。</p>
+    <ul>
+      <li><strong>提醒类型</strong>：用药提醒、测血糖提醒、运动提醒等</li>
+      <li><strong>提醒时间</strong>：设定具体时刻（时/分）</li>
+      <li><strong>重复日期</strong>：可选每天或指定星期几</li>
+      <li><strong>提醒内容</strong>：自定义提醒文字</li>
+      <li><strong>启用/停用</strong>：随时开关，不需要时停用即可</li>
+    </ul>
+    <div class="note">
+      <strong>📧 前提条件</strong>：需要在「设置」页配置 QQ 邮箱授权码，糖小智才能发送邮件提醒。邮件提醒仅在糖小智运行期间有效。
+    </div>
+  </div>
+
+  <!-- ══ 就医指南 ══ -->
+  <div id="guide" class="section-title">🏥 就医指南</div>
+
+  <div class="card">
+    <h3>🗺️ 附近医院搜索</h3>
+    <p>输入当前位置和科室，搜索附近的医院信息（需配置百度地图 AK）。</p>
+    <ul>
+      <li>显示医院名称、地址、电话、距离</li>
+      <li>可按科室筛选，如"内分泌科""急诊"</li>
+    </ul>
+
+    <h3 style="margin-top:20px;">🚨 紧急情况处理</h3>
+    <p>提供四种常见紧急情况的处理指引，可随时查阅：</p>
+    <div class="two-col" style="margin-top:10px;">
+      <div style="background:#FFF8E1;border-radius:8px;padding:14px;">
+        <strong>⚡ 轻度低血糖</strong><br>
+        <small style="color:#555;">血糖 3.0～3.9 mmol/L<br>立即补充 15g 碳水（方糖、果汁）</small>
+      </div>
+      <div style="background:#FFEBEE;border-radius:8px;padding:14px;">
+        <strong>🆘 严重低血糖</strong><br>
+        <small style="color:#555;">血糖 &lt; 3.0 mmol/L<br>意识模糊时立即拨打 120</small>
+      </div>
+      <div style="background:#FFF3E0;border-radius:8px;padding:14px;">
+        <strong>⬆️ 高血糖</strong><br>
+        <small style="color:#555;">血糖 &gt; 16.7 mmol/L<br>检查用药、补充水分、就医</small>
+      </div>
+      <div style="background:#FCE4EC;border-radius:8px;padding:14px;">
+        <strong>⚠️ 糖尿病酮症</strong><br>
+        <small style="color:#555;">连续高血糖 + 恶心/呕吐<br>立即就医，拨打 120</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 个人档案 ══ -->
+  <div id="profile" class="section-title">👤 个人档案</div>
+
+  <div class="card">
+    <h3>📋 基本信息管理</h3>
+    <p>保存个人健康档案，供 AI 分析时参考，也方便就诊时填写病历。</p>
+    <div class="two-col">
+      <ul>
+        <li>姓名、年龄、性别、身高体重</li>
+        <li>糖尿病类型（1型/2型/妊娠糖尿病）</li>
+        <li>确诊时间</li>
+      </ul>
+      <ul>
+        <li>过敏史</li>
+        <li>既往病史与并发症</li>
+        <li>常用药物</li>
+        <li>血糖控制目标</li>
+      </ul>
+    </div>
+    <div class="tip" style="margin-top:12px;">
+      <strong>💡 建议</strong>：填写完整的个人档案后，AI 对话时能提供更准确的个性化建议。
+    </div>
+
+    <h3 style="margin-top:20px;">📅 就诊记录</h3>
+    <p>记录每次就诊信息，包括医院、科室、医生、诊断结论和处方内容，方便追溯就诊历史。</p>
+  </div>
+
+  <!-- ══ 数据管理 ══ -->
+  <div id="data" class="section-title">📂 数据管理</div>
+
+  <div class="card">
+    <h3>🗃️ 查看与导出数据</h3>
+    <p>以表格形式查看所有历史记录，并支持导出为 CSV 文件，方便在 Excel 中进一步分析。</p>
+
+    <h3 style="margin-top:16px;">✏️ 编辑历史数据</h3>
+    <p>可以直接在表格中修改已记录的数据（如纠正录错的血糖值），修改后点击「保存」生效。</p>
+
+    <h3 style="margin-top:16px;">🗑️ 清空数据</h3>
+    <p>可按类型（血糖/饮食/用药/运动）单独清空数据，操作不可撤销，请谨慎使用。</p>
+
+    <div class="note">
+      <strong>⚠️ 操作建议</strong>：清空数据前建议先在「导出数据」中备份，以防误操作。
+    </div>
+  </div>
+
+  <!-- ══ 设置 ══ -->
+  <div id="settings" class="section-title">⚙️ 设置</div>
+
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <h3>🔑 DeepSeek API Key</h3>
+        <p>输入 API Key（以 <code>sk-</code> 开头）并保存，AI 对话功能方可使用。</p>
+        <p style="font-size:.85rem;color:#666;margin-top:6px;">前往 <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a> 获取。</p>
+      </div>
+      <div>
+        <h3>🤖 AI 模型切换</h3>
+        <p>切换 DeepSeek V3（快速）和 R1（深度推理）两种模型，切换后对话历史自动清空。</p>
+      </div>
+    </div>
+
+    <hr style="margin:16px 0;">
+
+    <div class="two-col">
+      <div>
+        <h3>📧 QQ 邮箱配置</h3>
+        <p>配置发件邮箱、授权码和收件地址，用于接收提醒通知和健康报告。</p>
+        <p style="font-size:.85rem;color:#666;margin-top:6px;">需要在 QQ 邮箱「设置 → 账户」中开启 SMTP 并获取授权码。</p>
+      </div>
+      <div>
+        <h3>🖥️ 创建桌面快捷方式</h3>
+        <p>点击按钮后，桌面会生成「糖小智」快捷方式。以后双击快捷方式即可静默启动，无终端窗口弹出。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 使用技巧 ══ -->
+  <div id="tips" class="section-title">💡 使用技巧</div>
+
+  <div class="card">
+    <ul class="steps">
+      <li>
+        <div class="step-dot">1</div>
+        <div><strong>补录数据用自定义时间</strong>：忘记当时记录？没关系，在记录中心填写实际发生的日期和时刻，数据会按真实时间存储，趋势图和分析结果都会正确显示。</div>
+      </li>
+      <li>
+        <div class="step-dot">2</div>
+        <div><strong>口头汇报让 AI 帮你记录</strong>：在 AI 对话中直接说"空腹血糖 5.8"，AI 会自动调用记录工具存入数据库，不需要手动切换到记录中心。</div>
+      </li>
+      <li>
+        <div class="step-dot">3</div>
+        <div><strong>就诊前生成报告</strong>：就诊前在「生成报告」页生成最近一个月的报告，打印 HTML 版交给医生，让医生能快速了解你的血糖控制情况。</div>
+      </li>
+      <li>
+        <div class="step-dot">4</div>
+        <div><strong>用 R1 做深度分析</strong>：遇到"为什么我早上血糖总是偏高"这类复杂问题，在设置里切换到 DeepSeek R1 模型，它的推理能力更强，给出的分析更深入。</div>
+      </li>
+      <li>
+        <div class="step-dot">5</div>
+        <div><strong>定期备份数据</strong>：定期复制 <code>C:\Users\用户名\.diabetes_agent\</code> 文件夹到U盘或网盘，防止电脑故障导致数据丢失。</div>
+      </li>
+      <li>
+        <div class="step-dot">6</div>
+        <div><strong>设置每日提醒</strong>：在「提醒服务」配置早中晚的测血糖和用药提醒，通过邮件定时推送，减少漏测漏服情况。</div>
+      </li>
+      <li>
+        <div class="step-dot">7</div>
+        <div><strong>用桌面快捷方式启动</strong>：在「设置」创建桌面快捷方式后，以后启动无需找到文件夹，双击图标即可，后台静默运行、不占桌面空间。</div>
+      </li>
+    </ul>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  糖小智 v1.2 &nbsp;·&nbsp; 基于 DeepSeek V3 / R1 构建 &nbsp;·&nbsp;
+  数据 100% 本地存储，不上传云端 &nbsp;·&nbsp;
+  仅供参考，不构成医疗诊断建议
+</footer>
+
+</body>
+</html>
